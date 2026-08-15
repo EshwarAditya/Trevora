@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Outer Decorative Arch Circle Frame -->
+    <path
+        android:pathData="M50,10 A40,40 0 0,1 90,50 A40,40 0 0,1 50,90 A40,40 0 0,1 10,50 A40,40 0 0,1 50,10 Z"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"/>
+
+    <!-- Inner Subtle Ring -->
+    <path
+        android:pathData="M50,14 A36,36 0 1,1 49.9,14"
+        android:strokeColor="#FDE047"
+        android:strokeWidth="0.75"
+        android:fillColor="#00000000"/>
+
+    <!-- Charminar / Kakatiya Heritage Arch Silhouette -->
+    <!-- Left Minaret Tower -->
+    <path
+        android:pathData="M 28,76 L 28,34 L 34,34 L 34,76 Z"
+        android:fillColor="#D4AF37"/>
+    <!-- Left Minaret Finial / Dome -->
+    <path
+        android:pathData="M 31,24 L 35,34 L 27,34 Z"
+        android:fillColor="#FDE047"/>
+
+    <!-- Right Minaret Tower -->
+    <path
+        android:pathData="M 66,76 L 66,34 L 72,34 L 72,76 Z"
+        android:fillColor="#D4AF37"/>
+    <!-- Right Minaret Finial / Dome -->
+    <path
+        android:pathData="M 69,24 L 73,34 L 65,34 Z"
+        android:fillColor="#FDE047"/>
+
+    <!-- Grand Central Heritage Arch Curtain & Curve -->
+    <path
+        android:pathData="M 34,50 Q 50,28 66,50 L 66,76 L 58,76 L 58,56 Q 50,42 42,56 L 42,76 L 34,76 Z"
+        android:fillColor="#FFFDF6"/>
+
+    <!-- Arch Keystone Jewel Peak -->
+    <path
+        android:pathData="M 50,26 L 53,32 L 47,32 Z"
+        android:fillColor="#D4AF37"/>
+
+    <!-- Kakatiya Curved Crest / Medallion Motif at Center Top -->
+    <path
+        android:pathData="M 45,46 Q 50,40 55,46 Q 50,50 45,46 Z"
+        android:fillColor="#D4AF37"/>
+
+    <!-- Base Platform Step -->
+    <path
+        android:pathData="M 22,76 L 78,76 L 78,80 L 22,80 Z"
+        android:fillColor="#D4AF37"/>
+
+</vector>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- Top AppBar Container with Toolbar and Category Chips -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0F172A"
+        app:elevation="4dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_nearby_all"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#0F172A"
+            app:navigationIcon="@android:drawable/ic_menu_revert"
+            app:navigationIconTint="@android:color/white"
+            app:title="All Nearby Amenities"
+            app:titleMarginStart="16dp"
+            app:titleTextColor="@android:color/white" />
+
+        <!-- Category Filter Chips (Reusing favorite/essential chip pattern) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="10dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_categories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_all"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="🌐 All Amenities"
+                    android:textColor="@android:color/white"
+                    app:chipBackgroundColor="#059669"
+                    app:chipStrokeColor="#10B981" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_hospitals"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏥 Hospitals"
+                    android:textColor="#E2E8F0"
+                    app:chipBackgroundColor="#1E293B"
+                    app:chipStrokeColor="#475569" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_hotels"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏨 Hotels"
+                    android:textColor="#E2E8F0"
+                    app:chipBackgroundColor="#1E293B"
+                    app:chipStrokeColor="#475569" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_pharmacies"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💊 Pharmacies"
+                    android:textColor="#E2E8F0"
+                    app:chipBackgroundColor="#1E293B"
+                    app:chipStrokeColor="#475569" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_restaurants"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🍽️ Restaurants"
+                    android:textColor="#E2E8F0"
+                    app:chipBackgroundColor="#1E293B"
+                    app:chipStrokeColor="#475569" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_essentials"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚡ Essentials (Fuel/EV)"
+                    android:textColor="#E2E8F0"
+                    app:chipBackgroundColor="#1E293B"
+                    app:chipStrokeColor="#475569" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Map View Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/map_view_nearby_all"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Floating Map Action Buttons -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|top"
+            android:layout_margin="16dp"
+            android:orientation="vertical">
+
+            <!-- Center User Location FAB -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_my_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="Center My Location"
+                android:src="@android:drawable/ic_menu_mylocation"
+                app:backgroundTint="#059669"
+                app:fabSize="normal"
+                app:tint="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Progress Loading Indicator -->
+        <ProgressBar
+            android:id="@+id/progress_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="#059669"
+            android:visibility="gone" />
+
+        <!-- Place Details Card Overlay -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_details_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#0F172A"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="10dp"
+            app:strokeColor="#334155"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_category_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="#059669"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="HOSPITAL"
+                        android:textColor="@android:color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/btn_close_details"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Close Card"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        app:tint="#94A3B8" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_place_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Apollo Hospital" />
+
+                <TextView
+                    android:id="@+id/tv_place_distance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="#34D399"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="📍 1.25 km away" />
+
+                <TextView
+                    android:id="@+id/tv_place_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="#94A3B8"
+                    android:textSize="12sp"
+                    tools:text="Jubilee Hills, Road No 72, Hyderabad" />
+
+                <TextView
+                    android:id="@+id/tv_place_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp"
+                    tools:text="📞 Phone: +91 40 2360 7777" />
+
+                <!-- Action Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_call_place"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="Call"
+                        android:textColor="#E2E8F0"
+                        app:cornerRadius="12dp"
+                        app:icon="@android:drawable/ic_menu_call"
+                        app:iconTint="#E2E8F0"
+                        app:strokeColor="#475569" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_navigate_place"
+                        style="@style/Widget.Material3.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#059669"
+                        android:text="Navigate ➔"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_navigation"
+                        app:iconTint="@android:color/white" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

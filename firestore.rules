@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. User Document & All Nested User-Owned Subcollections
+    // Covers: profile, trips, routes, timeline, expenses, packingChecklist, vehicles, favorites, contacts, notifications, nearby_alerts, settings, sos, analytics, photos
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /users/{userId}/{allSubcollections=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 2. Public / Read-Only Tourist Destinations & Metadata
+    match /tourist_places/{placeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /public_metadata/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 3. Ride Together Group Sharing Security Rules (Hardened)
+    match /rides/{rideId} {
+      // Authenticated users can read a ride document only if creator or joined participant
+      allow read: if request.auth != null && (
+        resource == null ||
+        resource.data.creatorId == request.auth.uid ||
+        exists(/databases/$(database)/documents/rides/$(rideId)/participants/$(request.auth.uid))
+      );
+
+      // Only authenticated users can create new group rides (must match creatorId)
+      allow create: if request.auth != null && request.resource.data.creatorId == request.auth.uid;
+
+      // Only creator can update ride status (start or complete ride)
+      allow update: if request.auth != null && resource.data.creatorId == request.auth.uid;
+
+      // Subcollection: participants/{participantUid}
+      match /participants/{participantUid} {
+        // ONLY current ride participants or host can read participant live locations
+        allow read: if request.auth != null && (
+          get(/databases/$(database)/documents/rides/$(rideId)).data.creatorId == request.auth.uid ||
+          exists(/databases/$(database)/documents/rides/$(rideId)/participants/$(request.auth.uid))
+        );
+
+        // Riders can only update their own document, and only while ride is NOT COMPLETED
+        allow write: if request.auth != null &&
+          request.auth.uid == participantUid &&
+          get(/databases/$(database)/documents/rides/$(rideId)).data.status != "COMPLETED";
+      }
+    }
+
+    // 4. Default Deny Policy
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

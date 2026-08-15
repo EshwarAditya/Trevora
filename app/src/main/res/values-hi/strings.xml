@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">त्रेवोरा</string>
+    <string name="title_home">होम</string>
+    <string name="title_calendar">यात्राएं</string>
+    <string name="title_trips">यात्राएं</string>
+    <string name="title_settings">सेटिंग्स</string>
+    <string name="explore_destinations">गंतव्यों की खोज करें</string>
+    <string name="welcome_trevora">त्रेवोरा में आपका स्वागत है</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएं</string>
+    <string name="edit">संपादित करें</string>
+    <string name="share">साझा करें</string>
+    
+    <!-- Appearance & Language Settings -->
+    <string name="appearance">स्वरूप</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="language_changed">भाषा अपडेट की गई</string>
+    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="light_mode">लाइट मोड</string>
+    <string name="dark_mode">डार्क मोड</string>
+    
+    <!-- Travel Calendar & Trips -->
+    <string name="travel_calendar">यात्रा कैलेंडर</string>
+    <string name="calendar_subtitle">आपकी यात्रा डायरी और इतिहास</string>
+    <string name="prev_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="no_trips_found_day">इस दिन कोई यात्रा दर्ज नहीं की गई</string>
+    <string name="select_another_day_hint">हरे बिंदु वाली तिथियां दर्ज की गई यात्राएं दर्शाती हैं।</string>
+    <string name="trips_on_date">%s को यात्राएं</string>
+    <string name="add_photo">फोटो जोड़ें</string>
+    <string name="delete_trip_confirm">क्या आप निश्चित रूप से इस यात्रा को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।</string>
+    
+    <!-- Actions -->
+    <string name="explore_map">मानचित्र खोजें</string>
+    <string name="plan_a_trip">यात्रा की योजना बनाएं</string>
+    <string name="start_trip">यात्रा शुरू करें</string>
+    <string name="stop_trip">यात्रा समाप्त करें</string>
+    <string name="profile">प्रोफ़ाइल</string>
+    <string name="account">खाता</string>
+    <string name="help_support">सहायता और समर्थन</string>
+    <string name="about_app">के बारे में</string>
+    <string name="notifications">सूचनाएं</string>
+    <string name="favorites">पसंदीदा</string>
+    <string name="clear_cache">कैशे साफ़ करें</string>
+    <string name="logout">लॉगआउट</string>
+</resources>

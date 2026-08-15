@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:name=".TrevoraApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Trevora"
+        tools:targetApi="31">
+        
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Splash Screen Activity -->
+        <activity
+            android:name="com.trevora.app.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Trevora.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <!-- Main Application Dashboard -->
+        <activity
+            android:name="com.trevora.app.MainActivity"
+            android:exported="false" />
+            
+        <!-- Onboarding Activity -->
+        <activity
+            android:name="com.trevora.app.auth.OnboardingActivity"
+            android:exported="false" />
+
+        <!-- Authentication Activities -->
+        <activity
+            android:name="com.trevora.app.auth.LoginActivity"
+            android:exported="false" />
+            
+        <activity
+            android:name="com.trevora.app.auth.SignupActivity"
+            android:exported="false" />
+            
+        <activity
+            android:name="com.trevora.app.auth.ForgotPasswordActivity"
+            android:exported="false" />
+            
+        <!-- OpenStreetMap Tracking & Route Preview -->
+        <activity
+            android:name="com.trevora.app.ui.map.MapActivity"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.map.RoutePreviewActivity"
+            android:exported="false" />
+
+        <!-- Trevora Ride Together Group Sharing -->
+        <activity
+            android:name="com.trevora.app.ridetogether.ui.RideTogetherActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="trevora.app"
+                    android:pathPrefix="/ride/" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.trevora.app.ridetogether.ui.RideTogetherMapActivity"
+            android:exported="false" />
+
+        <!-- Telangana Tourist Destinations & Place Details -->
+        <activity
+            android:name="com.trevora.app.ui.tourist.TouristPlacesActivity"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: EXTRA_PLACE_ID (String) -->
+        <activity
+            android:name="com.trevora.app.ui.tourist.TouristPlaceDetailsActivity"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: EXTRA_TRIP_ID (String) -->
+        <activity
+            android:name="com.trevora.app.ui.calendar.TripDetailsActivity"
+            android:exported="false" />
+
+        <!-- Travel Statistics & Analytics Dashboard -->
+        <activity
+            android:name="com.trevora.app.ui.analytics.AnalyticsActivity"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: extra_trip_id (String) -->
+        <activity
+            android:name="com.trevora.app.ui.expense.TripExpensesActivity"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: extra_trip_id (String) -->
+        <activity
+            android:name="com.trevora.app.ui.packing.TripPackingActivity"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: extra_trip_id (String) -->
+        <activity
+            android:name="com.trevora.app.ui.summary.TripSummaryActivity"
+            android:exported="false" />
+
+        <!-- Trip Preparation Checklist & Route Setup -->
+        <activity
+            android:name="com.trevora.app.ui.map.TripPreparationActivity"
+            android:exported="false" />
+
+        <!-- Expected Intent Extra: extra_trip_id (String) -->
+        <activity
+            android:name="com.trevora.app.ui.replay.TripReplayActivity"
+            android:exported="false" />
+
+        <!-- User Favourite Destinations -->
+        <activity
+            android:name="com.trevora.app.ui.favorite.FavoriteDestinationsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.favorite.FavoritePlacesActivity"
+            android:exported="false" />
+
+        <!-- Nearby Facilities & POI Exploration -->
+        <activity
+            android:name="com.trevora.app.ui.nearby.NearbyAllActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.hotels.NearbyHotelsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.restaurants.NearbyRestaurantsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.pharmacies.NearbyPharmaciesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.hospitals.NearbyHospitalsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.essentials.NearbyEssentialsActivity"
+            android:exported="false" />
+
+        <!-- Emergency SOS & Contacts Dashboard -->
+        <activity
+            android:name="com.trevora.app.ui.sos.SosDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.trevora.app.ui.contacts.EmergencyContactsActivity"
+            android:exported="false" />
+
+        <!-- 100% In-App OpenStreetMap Turn-by-Turn Guidance -->
+        <!-- Expected Intent Extras: extra_dest_lat (double), extra_dest_lon (double), extra_dest_name (String) -->
+        <activity
+            android:name="com.trevora.app.ui.navigation.EnhancedNavigationActivity"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
+        <!-- Tourist Alert Settings Activity -->
+        <activity
+            android:name="com.trevora.app.ui.proximity.TouristAlertSettingsActivity"
+            android:exported="false" />
+
+        <!-- Location Foreground Service -->
+        <service
+            android:name="com.trevora.app.location.LocationTrackingService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <!-- Dedicated Nearby Tourist Foreground Service -->
+        <service
+            android:name="com.trevora.app.location.NearbyTouristService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <!-- Tourist Notification Action Receiver -->
+        <receiver
+            android:name="com.trevora.app.notification.NearbyTouristNotificationManager$NotificationActionReceiver"
+            android:exported="false" />
+
+        <!-- Boot & Update Receiver for Auto-Restart -->
+        <receiver
+            android:name="com.trevora.app.receiver.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+            
+    </application>
+
+</manifest>

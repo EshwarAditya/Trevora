@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.trevora.app.ui.HomeFragment"
+        android:label="@string/title_home"
+        app:enterAnim="@anim/fade_in_fast"
+        app:exitAnim="@anim/fade_out_fast"
+        app:popEnterAnim="@anim/fade_in_fast"
+        app:popExitAnim="@anim/fade_out_fast"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_calendar"
+        android:name="com.trevora.app.ui.calendar.TravelCalendarFragment"
+        android:label="@string/title_calendar"
+        app:enterAnim="@anim/fade_in_fast"
+        app:exitAnim="@anim/fade_out_fast"
+        app:popEnterAnim="@anim/fade_in_fast"
+        app:popExitAnim="@anim/fade_out_fast"
+        tools:layout="@layout/fragment_travel_calendar" />
+
+    <fragment
+        android:id="@+id/nav_tourist"
+        android:name="com.trevora.app.ui.tourist.TouristPlacesFragment"
+        android:label="Destinations"
+        app:enterAnim="@anim/fade_in_fast"
+        app:exitAnim="@anim/fade_out_fast"
+        app:popEnterAnim="@anim/fade_in_fast"
+        app:popExitAnim="@anim/fade_out_fast"
+        tools:layout="@layout/activity_tourist_places" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.trevora.app.ui.SettingsFragment"
+        android:label="@string/title_settings"
+        app:enterAnim="@anim/fade_in_fast"
+        app:exitAnim="@anim/fade_out_fast"
+        app:popEnterAnim="@anim/fade_in_fast"
+        app:popExitAnim="@anim/fade_out_fast"
+        tools:layout="@layout/fragment_settings" />
+</navigation>

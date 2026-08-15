@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Trevora.Card.Interactive"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- Top Header: Title, Date, & Favorite -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/btn_favorite_toggle"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_circle_icon_green"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_navigation"
+                    app:tint="@color/primary" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_trip_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/onBackground"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="Weekend in Hyderabad" />
+
+                    <TextView
+                        android:id="@+id/tv_trip_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:textColor="@color/onSurfaceVariant"
+                        android:textSize="12sp"
+                        tools:text="May 14, 2026" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_favorite_toggle"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_circle_icon_purple"
+                android:contentDescription="Favorite"
+                android:padding="6dp"
+                android:src="@drawable/ic_star_outline"
+                app:tint="@color/accent_purple" />
+        </RelativeLayout>
+
+        <!-- Optional Trip Photo & Details Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/iv_trip_photo"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="Trip Photo"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small"
+                tools:src="@drawable/ic_place"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_trip_destination"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/onBackground"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="Destination: Golconda Fort" />
+
+                <TextView
+                    android:id="@+id/tv_trip_times"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="🕒 10:30 AM - 11:45 AM" />
+
+                <TextView
+                    android:id="@+id/tv_trip_description"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:textSize="12sp"
+                    tools:text="Explore historic acoustics and citadel ramparts." />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Stats Badges Row: Distance, Duration, Weather -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_trip_distance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip_category"
+                android:backgroundTint="@color/surfaceVariant"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="5dp"
+                android:textColor="@color/onBackground"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="📏 5.40 km" />
+
+            <TextView
+                android:id="@+id/tv_trip_duration"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip_category"
+                android:backgroundTint="@color/surfaceVariant"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="5dp"
+                android:textColor="@color/onBackground"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="⏱️ 45m" />
+
+            <TextView
+                android:id="@+id/tv_trip_weather"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_chip_category"
+                android:backgroundTint="@color/primaryContainer"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="5dp"
+                android:textColor="@color/primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="☀️ 26°C" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

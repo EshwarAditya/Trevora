@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_drawer_home"
+            android:icon="@drawable/ic_dashboard"
+            android:title="Home" />
+
+        <item
+            android:id="@+id/nav_drawer_explore"
+            android:icon="@drawable/ic_explore"
+            android:title="Explore Destinations" />
+
+        <item
+            android:id="@+id/nav_drawer_trips"
+            android:icon="@drawable/ic_calendar"
+            android:title="Trips &amp; Itineraries" />
+    </group>
+
+    <item android:title="Personal &amp; Activity">
+        <menu>
+            <item
+                android:id="@+id/nav_drawer_diary"
+                android:icon="@drawable/ic_analytics"
+                android:title="Travel Diary &amp; Analytics" />
+
+            <item
+                android:id="@+id/nav_drawer_favorites"
+                android:icon="@drawable/ic_favorite_filled"
+                android:title="Saved Favorites" />
+
+            <item
+                android:id="@+id/nav_drawer_nearby"
+                android:icon="@drawable/ic_place"
+                android:title="Nearby Essentials" />
+
+            <item
+                android:id="@+id/nav_drawer_adventures"
+                android:icon="@drawable/ic_packing"
+                android:title="Trip Preparation &amp; Packing" />
+        </menu>
+    </item>
+
+    <item android:title="Account &amp; Safety">
+        <menu>
+            <item
+                android:id="@+id/nav_drawer_emergency"
+                android:icon="@drawable/ic_sos"
+                android:title="Emergency &amp; SOS Hub" />
+
+            <item
+                android:id="@+id/nav_drawer_settings"
+                android:icon="@drawable/ic_settings"
+                android:title="Proximity &amp; App Settings" />
+
+            <item
+                android:id="@+id/nav_drawer_profile"
+                android:icon="@drawable/ic_profile"
+                android:title="My Profile" />
+        </menu>
+    </item>
+
+</menu>

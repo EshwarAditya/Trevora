@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Trevora" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primaryDark</item>
+        <item name="colorOnPrimary">@color/onPrimaryDark</item>
+        <item name="colorPrimaryContainer">@color/primaryContainerDark</item>
+        <item name="colorOnPrimaryContainer">@color/onPrimaryContainerDark</item>
+        <item name="android:windowBackground">@color/backgroundDark</item>
+        <item name="colorOnBackground">@color/onBackgroundDark</item>
+    </style>
+
+    <style name="Theme.Trevora" parent="Base.Theme.Trevora" />
+    
+    <style name="Theme.Trevora.Splash" parent="Theme.Trevora">
+        <item name="android:windowBackground">@color/backgroundDark</item>
+    </style>
+</resources>

@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if request is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if request is from the resource owner
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // 1. User Trip Photos: trip_photos/{uid}/{tripId}/{photoId}.jpg
+    // Private user-owned storage. Only the authenticated owner can read, write, or delete.
+    match /trip_photos/{uid}/{allPaths=**} {
+      allow read, write, delete: if isOwner(uid);
+    }
+
+    // 2. Public Tourist Places Content: tourist_places/{placeId}/hero.jpg, tourist_places/thumbnails/{placeId}_thumb.jpg
+    // Publicly readable for exploring destinations. Authenticated app users can update tourist place imagery.
+    match /tourist_places/{allPaths=**} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+
+    // 3. User Scoped General Assets: users/{uid}/...
+    // User profile avatars, saved offline routes, or export bundles.
+    match /users/{uid}/{allPaths=**} {
+      allow read, write, delete: if isOwner(uid);
+    }
+
+    // 4. Default Deny-All Safety Rule: Reject any unhandled paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">త్రెవోరా</string>
+    <string name="title_home">హోమ్</string>
+    <string name="title_calendar">ప్రయాణాలు</string>
+    <string name="title_trips">ప్రయాణాలు</string>
+    <string name="title_settings">సెట్టింగ్‌లు</string>
+    <string name="explore_destinations">గమ్యస్థానాలను అన్వేషించండి</string>
+    <string name="welcome_trevora">త్రెవోరాకి స్వాగతం</string>
+    <string name="cancel">రద్దు చేయండి</string>
+    <string name="save">సేవ్ చేయండి</string>
+    <string name="delete">తొలగించండి</string>
+    <string name="edit">సవరించండి</string>
+    <string name="share">భాగస్వామ్యం చేయండి</string>
+    
+    <!-- Appearance & Language Settings -->
+    <string name="appearance">రూపం</string>
+    <string name="select_language">భాషను ఎంచుకోండి</string>
+    <string name="language_changed">భాష నవీకరించబడింది</string>
+    <string name="system_default">సిస్టమ్ డిఫాల్ట్</string>
+    <string name="light_mode">లైట్ మోడ్</string>
+    <string name="dark_mode">డార్క్ మోడ్</string>
+    
+    <!-- Travel Calendar & Trips -->
+    <string name="travel_calendar">ప్రయాణ క్యాలెండర్</string>
+    <string name="calendar_subtitle">మీ ప్రయాణ జర్నల్ &amp; చరిత్ర</string>
+    <string name="prev_month">ముందరి నెల</string>
+    <string name="next_month">తదుపరి నెల</string>
+    <string name="no_trips_found_day">ఈ రోజు ఎలాంటి ప్రయాణాలు నమోదు కాలేదు</string>
+    <string name="select_another_day_hint">ఆకుపచ్చ చుక్క ఉన్న తేదీలు ప్రయాణ నమోదును సూచిస్తాయి.</string>
+    <string name="trips_on_date">%s న ప్రయాణాలు</string>
+    <string name="add_photo">ఫోటో జోడించండి</string>
+    <string name="delete_trip_confirm">మీరు ఈ ప్రయాణాన్ని ఖచ్చితంగా తొలగించాలనుకుంటున్నారా? ఈ చర్యను రద్దు చేయలేము.</string>
+    
+    <!-- Actions -->
+    <string name="explore_map">మ్యాప్‌ను అన్వేషించండి</string>
+    <string name="plan_a_trip">ప్రయాణాన్ని ప్లాన్ చేయండి</string>
+    <string name="start_trip">ప్రయాణాన్ని ప్రారంభించండి</string>
+    <string name="stop_trip">ప్రయాణాన్ని ఆపండి</string>
+    <string name="profile">ప్రొఫైల్</string>
+    <string name="account">ఖాతా</string>
+    <string name="help_support">సహాయం &amp; మద్దతు</string>
+    <string name="about_app">గురించి</string>
+    <string name="notifications">నోటిఫికేషన్‌లు</string>
+    <string name="favorites">ఇష్టమైనవి</string>
+    <string name="clear_cache">కాష్ తొలగించండి</string>
+    <string name="logout">లాగౌట్</string>
+</resources>

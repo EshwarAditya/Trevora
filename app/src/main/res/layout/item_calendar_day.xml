@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="2dp"
+    android:background="?attr/selectableItemBackgroundBorderless">
+
+    <FrameLayout
+        android:id="@+id/layout_date_container"
+        android:layout_width="32dp"
+        android:layout_height="32dp">
+
+        <!-- Today Highlighted Circle / Selected Background View -->
+        <View
+            android:id="@+id/view_day_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_day_number"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textSize="14sp"
+            android:textStyle="normal"
+            android:textColor="#212121"
+            android:text="15" />
+    </FrameLayout>
+
+    <!-- Gold Trip Indicator Dot below Date -->
+    <View
+        android:id="@+id/view_trip_indicator"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_gold_dot"
+        android:visibility="invisible" />
+
+</LinearLayout>

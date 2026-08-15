@@ -1,0 +1,51 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Directory locks & build output
+build/
+app/build/
+.gradle/
+**/build/
+
+# IDE specific temporary files
+.idea/
+.navigation/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Android Studio / Gradle Caches & Captures
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local & Machine-Specific Configuration
+local.properties
+
+# Keystores & Private Credentials
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Firebase & Secret Files
+google-services.json
+service-account*.json
+secrets.properties
+
+# Log files
+*.log

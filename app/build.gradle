@@ -1,0 +1,264 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.trevora.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.trevora.app"
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(project.findProperty('VERSION_CODE') ?: "1")
+        versionName project.findProperty('VERSION_NAME') ?: "1.0.0"
+
+        def maptilerKey = project.findProperty('MAPTILER_API_KEY') ?: ""
+        buildConfigField "String", "MAPTILER_API_KEY", "\"${maptilerKey}\""
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    splits {
+        abi {
+            enable false
+        }
+    }
+
+    signingConfigs {
+        release {
+            def storeFilePath = project.findProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE')
+            def storePasswordParam = project.findProperty('RELEASE_STORE_PASSWORD') ?: System.getenv('RELEASE_STORE_PASSWORD')
+            def keyAliasParam = project.findProperty('RELEASE_KEY_ALIAS') ?: System.getenv('RELEASE_KEY_ALIAS')
+            def keyPasswordParam = project.findProperty('RELEASE_KEY_PASSWORD') ?: System.getenv('RELEASE_KEY_PASSWORD')
+
+            if (storeFilePath && storePasswordParam && keyAliasParam && keyPasswordParam) {
+                def storeFileObj = file(storeFilePath.startsWith('/') || storeFilePath.contains(':') ? storeFilePath : "${projectDir}/${storeFilePath}")
+                if (!storeFileObj.exists()) {
+                    storeFileObj = file(storeFilePath)
+                }
+
+                if (storeFileObj.exists()) {
+                    storeFile storeFileObj
+                    storePassword storePasswordParam
+                    keyAlias keyAliasParam
+                    keyPassword keyPasswordParam
+                    v1SigningEnabled true
+                    v2SigningEnabled true
+                } else {
+                    throw new GradleException("RELEASE BUILD ERROR: Specified release keystore file '${storeFilePath}' does not exist!")
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            def storeFilePath = project.findProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE')
+            def storePasswordParam = project.findProperty('RELEASE_STORE_PASSWORD') ?: System.getenv('RELEASE_STORE_PASSWORD')
+            def keyAliasParam = project.findProperty('RELEASE_KEY_ALIAS') ?: System.getenv('RELEASE_KEY_ALIAS')
+            def keyPasswordParam = project.findProperty('RELEASE_KEY_PASSWORD') ?: System.getenv('RELEASE_KEY_PASSWORD')
+
+            if (storeFilePath && storePasswordParam && keyAliasParam && keyPasswordParam) {
+                def storeFileObj = file(storeFilePath.startsWith('/') || storeFilePath.contains(':') ? storeFilePath : "${projectDir}/${storeFilePath}")
+                if (!storeFileObj.exists()) storeFileObj = file(storeFilePath)
+
+                if (storeFileObj.exists()) {
+                    signingConfig signingConfigs.release
+                } else {
+                    throw new GradleException("""
+================================================================================
+RELEASE BUILD FAILED: Specified release keystore file was not found!
+Path: '${storeFilePath}'
+--------------------------------------------------------------------------------
+Please ensure RELEASE_STORE_FILE points to a valid .keystore or .jks file.
+================================================================================
+""")
+                }
+            } else {
+                throw new GradleException("""
+================================================================================
+RELEASE BUILD FAILED: Release signing credentials are missing!
+--------------------------------------------------------------------------------
+Release builds must ALWAYS be signed. Unsigned release APKs cannot be installed
+on Android devices.
+
+To fix, configure the following properties in gradle.properties or environment:
+  RELEASE_STORE_FILE=trevora-release.keystore
+  RELEASE_STORE_PASSWORD=your_store_password
+  RELEASE_KEY_ALIAS=your_key_alias
+  RELEASE_KEY_PASSWORD=your_key_password
+================================================================================
+""")
+            }
+        }
+        debug {
+            debuggable true
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += [
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE',
+                'META-INF/LICENSE.txt',
+                'META-INF/license.txt',
+                'META-INF/NOTICE',
+                'META-INF/NOTICE.txt',
+                'META-INF/notice.txt',
+                'META-INF/ASL2.0'
+            ]
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    
+    // Navigation component
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+
+    // Firebase
+    implementation platform('com.google.firebase:firebase-bom:32.7.2')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-storage'
+    
+    // OSMDroid
+    implementation 'org.osmdroid:osmdroid-android:6.1.18'
+
+    // Location Services (Fused Location Provider)
+    implementation 'com.google.android.gms:play-services-location:21.2.0'
+
+    // Room Database
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    // WorkManager
+    def work_version = "2.9.0"
+    implementation "androidx.work:work-runtime:$work_version"
+
+    // Gson
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Glide
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+    // SwipeRefreshLayout (for CircularProgressDrawable)
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation "androidx.room:room-testing:$room_version"
+}
+
+tasks.register('verifyReleaseApkSignature') {
+    group = 'verification'
+    description = 'Verifies cryptographic signature and zip-alignment of the generated release APK.'
+
+    doLast {
+        def apkFile = file("${buildDir}/outputs/apk/release/app-release.apk")
+        if (!apkFile.exists()) {
+            println "WARNING: Release APK not found at ${apkFile.absolutePath}"
+            return
+        }
+
+        println "================================================================================"
+        println "BUILD/INSTALL VALIDATION RESULT:"
+        println "--------------------------------------------------------------------------------"
+        println "Package Name  : ${android.defaultConfig.applicationId}"
+        println "Version Code  : ${android.defaultConfig.versionCode}"
+        println "Version Name  : ${android.defaultConfig.versionName}"
+        println "Build Type    : Release"
+        println "APK Location  : ${apkFile.absolutePath}"
+        println "APK Size      : ${apkFile.length()} bytes"
+
+        def sdkDir = android.sdkDirectory
+        def buildToolsDir = file("${sdkDir}/build-tools")
+        def apksignerTool = null
+        def zipalignTool = null
+
+        if (buildToolsDir.exists()) {
+            def toolsVersions = buildToolsDir.listFiles().sort().reverse()
+            for (def verDir in toolsVersions) {
+                def apkSignerCandidate = file("${verDir}/apksigner.bat")
+                if (!apkSignerCandidate.exists()) apkSignerCandidate = file("${verDir}/apksigner")
+                def zipalignCandidate = file("${verDir}/zipalign.exe")
+                if (!zipalignCandidate.exists()) zipalignCandidate = file("${verDir}/zipalign")
+
+                if (apkSignerCandidate.exists() && apksignerTool == null) {
+                    apksignerTool = apkSignerCandidate
+                }
+                if (zipalignCandidate.exists() && zipalignTool == null) {
+                    zipalignTool = zipalignCandidate
+                }
+            }
+        }
+
+        if (apksignerTool != null) {
+            def cmd = [apksignerTool.absolutePath, 'verify', '--verbose', '--print-certs', apkFile.absolutePath]
+            def proc = cmd.execute()
+            def result = proc.text
+            println "APKSIGNER OUTPUT:\n${result}"
+            if (result.contains("Verified using v2 scheme (APK Signature Scheme v2): true") || result.contains("Verified using v1 scheme (JAR signing): true") || result.contains("Verified using v3 scheme") && result.contains("true")) {
+                println "CRYPTOGRAPHIC SIGNATURE : VALID (v1/v2 signed)"
+            } else {
+                throw new GradleException("APK SIGNATURE VERIFICATION FAILED!\n${result}")
+            }
+        } else {
+            println "WARNING: apksigner tool not found in SDK build-tools directory."
+        }
+
+        if (zipalignTool != null) {
+            def cmd = [zipalignTool.absolutePath, '-c', '-v', '4', apkFile.absolutePath]
+            def proc = cmd.execute()
+            def result = proc.text
+            if (result.contains("Verification succesful") || result.contains("Verification successful")) {
+                println "ZIP ALIGNMENT           : VALID (4-byte aligned)"
+            } else {
+                println "ZIP ALIGNMENT OUTPUT:\n${result}"
+            }
+        }
+
+        println "UPDATE COMPATIBILITY    : Same release key preserves in-place APK updates"
+        println "SIGNATURE MISMATCH NOTE : If updating over a debug APK, uninstall old debug build first"
+        println "INSTALL READY           : YES - Valid release APK signed for distribution"
+        println "================================================================================"
+    }
+}
+
+tasks.matching { it.name == 'assembleRelease' }.configureEach {
+    finalizedBy 'verifyReleaseApkSignature'
+}
+

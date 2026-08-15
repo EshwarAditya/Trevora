@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="@android:color/white">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🚨 EMERGENCY SOS ALERT"
+        android:textColor="#EF4444"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Sending location and emergency alert to contacts in..."
+        android:textColor="#64748B"
+        android:textSize="13sp"
+        android:gravity="center" />
+
+    <!-- Countdown Display Circle -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginVertical="20dp"
+        app:cardCornerRadius="50dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="#FEF2F2"
+        app:strokeColor="#EF4444"
+        app:strokeWidth="3dp">
+
+        <TextView
+            android:id="@+id/tv_sos_countdown_seconds"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="#DC2626"
+            android:textSize="48sp"
+            android:textStyle="bold" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tv_sos_details_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📍 GPS Location: 17.3850, 78.4867\n🔋 Battery: 85% • 📶 Network: Mobile 5G\n🚗 Active Trip: Hyderabad Roadtrip"
+        android:textColor="#334155"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:background="#F8FAFC"
+        android:padding="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <!-- Immediate Cancel Button -->
+        <Button
+            android:id="@+id/btn_cancel_sos"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="❌ CANCEL SOS ALERT"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            app:backgroundTint="#475569"
+            app:cornerRadius="14dp" />
+
+        <!-- Direct Emergency Call Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_call_emergency"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="CALL EMERGENCY 112 / 108"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            app:icon="@drawable/ic_phone"
+            app:iconTint="@android:color/white"
+            app:backgroundTint="#DC2626"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+
+</LinearLayout>

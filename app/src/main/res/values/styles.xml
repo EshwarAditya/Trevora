@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ========================================== -->
+    <!-- 1. TYPOGRAPHY TEXTAPPEARANCE STYLES        -->
+    <!-- ========================================== -->
+    <style name="TextAppearance.Trevora.H1" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">@dimen/text_xxl</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/onBackground</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.H2" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">@dimen/text_xl</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/onBackground</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.H3" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/onBackground</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.H4" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/onBackground</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.Subtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/onSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textColor">@color/onSurface</item>
+    </style>
+
+    <style name="TextAppearance.Trevora.Caption" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:textColor">@color/onSurfaceVariant</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- 2. CARD WIDGET STYLES                      -->
+    <!-- ========================================== -->
+    <style name="Widget.Trevora.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_md</item>
+        <item name="cardElevation">@dimen/elevation_med</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+    </style>
+
+    <style name="Widget.Trevora.Card.Large" parent="Widget.Trevora.Card">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_high</item>
+    </style>
+
+    <style name="Widget.Trevora.Card.Interactive" parent="Widget.Trevora.Card">
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="cardElevation">@dimen/elevation_low</item>
+    </style>
+
+    <style name="Widget.Trevora.Card.Flat" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/radius_md</item>
+        <item name="cardElevation">@dimen/elevation_none</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">@color/surfaceVariant</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- 3. BUTTON STYLES                           -->
+    <!-- ========================================== -->
+    <style name="Widget.Trevora.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/onPrimary</item>
+        <item name="cornerRadius">@dimen/radius_full</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textStyle">bold</item>
+        <item name="elevation">@dimen/elevation_low</item>
+    </style>
+
+    <style name="Widget.Trevora.Button.Secondary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/primaryContainer</item>
+        <item name="android:textColor">@color/onPrimaryContainer</item>
+        <item name="cornerRadius">@dimen/radius_full</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textStyle">bold</item>
+        <item name="elevation">@dimen/elevation_none</item>
+    </style>
+
+    <style name="Widget.Trevora.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="cornerRadius">@dimen/radius_full</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- 4. CHIP STYLES                             -->
+    <!-- ========================================== -->
+    <style name="Widget.Trevora.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">@dimen/radius_full</item>
+        <item name="chipBackgroundColor">@color/surface</item>
+        <item name="chipStrokeColor">@color/outline</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/onSurface</item>
+        <item name="rippleColor">@color/primaryContainer</item>
+    </style>
+
+</resources>
